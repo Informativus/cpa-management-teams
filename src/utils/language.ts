@@ -1,3 +1,5 @@
+import { scopedLocalStorage } from '@/services/storage/scopedStorage';
+
 import type { Language } from '@/types';
 import { STORAGE_KEY_LANGUAGE, SUPPORTED_LANGUAGES } from '@/utils/constants';
 
@@ -26,7 +28,7 @@ const getStoredLanguage = (): Language | null => {
     return null;
   }
   try {
-    const stored = localStorage.getItem(STORAGE_KEY_LANGUAGE);
+    const stored = scopedLocalStorage.getItem(STORAGE_KEY_LANGUAGE);
     if (!stored) {
       return null;
     }
@@ -47,6 +49,7 @@ const getBrowserLanguage = (): Language => {
   if (lower.startsWith('ru')) return 'ru';
   if (lower.startsWith('vi')) return 'vi';
   if (lower.startsWith('ko')) return 'ko';
+  if (lower.startsWith('tr')) return 'tr';
   return 'en';
 };
 
